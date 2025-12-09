@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dépistage des Cancers - Se donner une chance de vivre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f5 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .main-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .main-header p {
+            font-size: 1.3em;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+
+        .cancer-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .cancer-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid;
+        }
+
+        .cancer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .cancer-card.kidney {
+            border-top-color: #e67e22;
+        }
+
+        .cancer-card.breast {
+            border-top-color: #ff69b4;
+        }
+
+        .cancer-card.prostate {
+            border-top-color: #3498db;
+        }
+
+        .cancer-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ribbon {
+            font-size: 1.5em;
+        }
+
+        .kidney .ribbon { color: #e67e22; }
+        .breast .ribbon { color: #ff69b4; }
+        .prostate .ribbon { color: #3498db; }
+
+        .cancer-card p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .cancer-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .cancer-card ul li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .cancer-card ul li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .message-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 6px solid #e74c3c;
+        }
+
+        .message-section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .message-section p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .message-section .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .cta-section h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #e74c3c;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card .number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        footer p {
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .main-header h1 {
+                font-size: 1.8em;
+            }
+
+            .main-header p {
+                font-size: 1.1em;
+            }
+
+            .cancer-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- HEADER FIXE -->
+    <header class="flex items-center justify-between p-4 bg-white shadow fixed top-0 left-0 w-full" style="z-index: 100;">
+        <div class="text-xl font-bold">Clinique de Soins - Dépistage des Cancers</div>
+
+        <!-- Bouton Menu -->
+        <button id="openMenu" class="text-3xl font-bold">&#9776;</button>
+    </header>
+
+    <!-- ESPACE POUR COMPENSER LE HEADER FIXE -->
+    <div class="h-16"></div>
+
+    <!-- HEADER PRINCIPAL -->
+    <div class="main-header">
+        <h1>Se dépister tôt, c'est se donner une chance de vivre</h1>
+        <p>La prévention commence par l'information et l'action</p>
+    </div>
+    
+    <div class="container">
+        <!-- Image héro (remplacez cancer.jpg par votre image) -->
+        <img src="cancer.jpg" alt="Campagne de sensibilisation aux cancers" class="hero-image">
+        
+        <div class="message-section">
+            <h2>💖 Un message d'espoir et de prévention</h2>
+            <p><span class="highlight">En prenant soin de nous</span>, en parlant ouvertement de notre santé, en nous informant et en nous faisant dépister régulièrement, nous devenons plus forts que la maladie.</p>
+            <p>Ensemble, nous protégeons l'avenir de ceux que nous aimons. Le dépistage précoce sauve des vies.</p>
+        </div>
+
+        <div class="cancer-cards">
+            <div class="cancer-card kidney">
+                <h3><span class="ribbon">🎗</span> Cancer du Rein</h3>
+                <p>Le dépistage précoce du cancer du rein augmente considérablement les chances de guérison.</p>
+                <ul>
+                    <li>Surveillance régulière recommandée</li>
+                    <li>Examens d'imagerie disponibles</li>
+                    <li>Facteurs de risque identifiables</li>
+                    <li>Traitements efficaces si détecté tôt</li>
+                </ul>
+            </div>
+
+            <div class="cancer-card breast">
+                <h3><span class="ribbon">🎗</span> Cancer du Sein</h3>
+                <p>1 femme sur 8 sera touchée. Le dépistage sauve des vies chaque jour.</p>
+                <ul>
+                    <li>Mammographie recommandée dès 50 ans</li>
+                    <li>Auto-examen mensuel important</li>
+                    <li>Taux de survie de 99% si détecté tôt</li>
+                    <li>Programmes de dépistage gratuits</li>
+                </ul>
+            </div>
+
+            <div class="cancer-card prostate">
+                <h3><span class="ribbon">🎗</span> Cancer de la Prostate</h3>
+                <p>Le cancer le plus fréquent chez l'homme. Un dépistage simple peut tout changer.</p>
+                <ul>
+                    <li>Test PSA dès 50 ans recommandé</li>
+                    <li>Examen clinique annuel</li>
+                    <li>Excellentes chances de guérison</li>
+                    <li>Discussion avec votre médecin essentielle</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="number">90%</div>
+                <div class="label">Taux de survie avec dépistage précoce</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">1/3</div>
+                <div class="label">Des cancers peuvent être évités</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">100%</div>
+                <div class="label">De raisons de se faire dépister</div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2>🩺 Prenez rendez-vous aujourd'hui</h2>
+            <p>Votre santé mérite toute votre attention. Ne remettez pas à demain ce qui peut sauver votre vie.</p>
+            <a href="#" class="cta-button">Prendre rendez-vous</a>
+        </div>
+    </div>
+
+    <!-- SECTION INFOS SUPPLÉMENTAIRE -->
+    <section class="bg-cyan-600 text-white p-8 mt-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-2xl font-bold mb-4">Clinique de Soins Infirmiers</h2>
+            <p class="mb-6">
+                Nous offrons des soins accessibles et de qualité, dans un environnement chaleureux qui rend
+                l'expérience positive et agréable.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-3">Soins infirmiers</h3>
+                    <ul class="space-y-2 mb-6">
+                        <li>✓ Prélèvements</li>
+                        <li>✓ Santé des aînés</li>
+                        <li>✓ Santé de la femme</li>
+                        <li>✓ Monitorage cardiaque</li>
+                        <li>✓ Vaccination</li>
+                        <li>✓ Santé voyage</li>
+                        <li>✓ Dépistage des cancers</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-semibold mb-3">Contact</h3>
+                    <ul class="space-y-2">
+                        <li>📧 info@csilevis.com</li>
+                        <li>📞 418 903-7399</li>
+                        <li>📠 418 903-7449</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>💙 Ensemble, luttons contre le cancer par la prévention et le dépistage</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Parce que chaque vie compte</p>
+    </footer>
+
+    <!-- MENU DÉROULANT À DROITE -->
+    <div id="sideMenu"
+         class="fixed top-0 right-0 h-full w-72 bg-cyan-600 text-white transform translate-x-full transition-transform duration-300 p-6 overflow-y-auto"
+         style="z-index: 9999;">
+
+        <!-- Bouton fermer -->
+        <button id="closeMenu" class="text-3xl font-bold mb-6">&times;</button>
+
+        <h2 class="text-lg font-semibold mb-4">SOINS INFIRMIERS</h2>
+
+        <ul class="space-y-3">
+           <li><a href="index.html" class="hover:text-cyan-700">Accueil</a></li>
+            <li><a href="fiche_santer.html" class="hover:text-cyan-700">Paludisme, Hygiène, Nutrition</a></li>
+            <li><a href="contact.html" class="hover:text-cyan-700">Contact</a></li>
+            <li><a href="apropos.html" class="hover:text-cyan-700">Apropos</a></li>
+            <li><a href="statistique.html" class="hover:text-cyan-700">Statistique</a></li>
+            <li><a href="cancers.html" class="hover:text-cyan-300 block">Cancer</a></li>
+             <li><a href="maladie.html" class="hover:text-cyan-300 block">Maladies</a></li></ul>
+    </div>
+
+    <!-- SCRIPT OUVERTURE / FERMETURE MENU -->
+    <script>
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+        const menu = document.getElementById('sideMenu');
+
+        openBtn.addEventListener('click', () => {
+            menu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.add('translate-x-full');
+        });
+    </script>
+    
+
+</body>
+</html>

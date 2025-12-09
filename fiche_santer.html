@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiches Santé - Mini-Site Info Santé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Petit script pour ouvrir/fermer les sections -->
+    <script>
+        function toggle(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('hidden');
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+
+
+
+<header style="background: rgba(8, 150, 185, 0.73);" 
+        class="text-white p-6 shadow-md flex items-center justify-between">
+
+    <!-- Titres -->
+    <div>
+        <h1 class="text-2xl font-bold">Info Santé CI</h1>
+        <p class="text-sm mt-1">Votre santé, notre priorité</p>
+        <h2 class="text-xl font-semibold mt-2">Fiches Santé</h2>
+        <p class="text-sm mt-1">Paludisme, Hygiène, Nutrition – tout savoir</p>
+    </div>
+
+    <!-- Bouton Menu -->
+    <button id="openMenu" class="text-3xl font-bold">&#9776;</button>
+
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- SECTION PRINCIPALE -->
+    <main class="max-w-4xl mx-auto p-6">
+
+        <h2 class="text-2xl font-bold text-blue-600 mb-6">Découvrez nos fiches détaillées</h2>
+
+        <!-- PALUDISME -->
+        <section class="mb-8">
+            <button onclick="toggle('paludisme')" class="w-full text-left bg-blue-600 text-white px-4 py-3 rounded-lg shadow hover:bg-blue-700 transition">
+                Paludisme – Symptômes, Prévention, Traitement
+            </button>
+            <div id="paludisme" class="hidden mt-4 bg-white p-5 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-2">Qu’est-ce que le paludisme ?</h3>
+                <p class="mb-2">Le paludisme (ou malaria) est une maladie parasitaire transmise par la piqûre de moustiques <strong>Anopheles</strong> infectés par le parasite <em>Plasmodium</em>.</p>
+
+                <h4 class="font-semibold mt-4">Symptômes :</h4>
+                <ul class="list-disc ml-6 mb-4">
+                    <li>Fièvre élevée</li>
+                    <li>Frissons et sueurs</li>
+                    <li>Maux de tête, douleurs musculaires</li>
+                    <li>Nausées, vomissements</li>
+                    <li>Fatigue intense</li>
+                </ul>
+
+                <h4 class="font-semibold">Prévention :</h4>
+                <ul class="list-disc ml-6 mb-4">
+                    <li>Dormir sous moustiquaire imprégnée</li>
+                    <li>Utiliser des répulsifs cutanés</li>
+                    <li>Porter des vêtements couvrants le soir</li>
+                    <li>Prendre un traitement prophylactique si voyage en zone endémique</li>
+                </ul>
+
+                <h4 class="font-semibold">Traitement :</h4>
+                <p>Le traitement dépend du type de <em>Plasmodium</em>. Il repose sur des antipaludéens (ex. artémisinine). Un diagnostic rapide est essentiel pour éviter les complications.</p>
+            </div>
+        </section>
+
+        <!-- HYGIÈNE -->
+        <section class="mb-8">
+            <button onclick="toggle('hygiene')" class="w-full text-left bg-green-600 text-white px-4 py-3 rounded-lg shadow hover:bg-green-700 transition">
+                Hygiène – Gestes simples au quotidien
+            </button>
+            <div id="hygiene" class="hidden mt-4 bg-white p-5 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-2">Pourquoi l’hygiène est-elle importante ?</h3>
+                <p class="mb-2">Une bonne hygiène limite la transmission des microbes, réduit les infections et protège votre entourage.</p>
+
+                <h4 class="font-semibold mt-4">Gestes essentiels :</h4>
+                <ul class="list-disc ml-6 mb-4">
+                    <li>Se laver les mains avec du savon après chaque passage aux toilettes, avant de cuisiner ou de manger</li>
+                    <li>Se couvrir la bouche et le nez avec le pli du coude en cas de toux ou d’éternuement</li>
+                    <li>Utiliser des mouchoirs à usage unique</li>
+                    <li>Nettoyer régulièrement les surfaces de contact (poignées, téléphones…)</li>
+                    <li>Se brosser les dents 2 fois par jour</li>
+                </ul>
+
+                <h4 class="font-semibold">Astuce maison :</h4>
+                <p>Un mélange d’eau + vinaigre blanc + bicarbonate suffit à désinfecter la plupart des surfaces sans produits toxiques.</p>
+            </div>
+        </section>
+
+        <!-- NUTRITION -->
+        <section class="mb-8">
+            <button onclick="toggle('nutrition')" class="w-full text-left bg-purple-600 text-white px-4 py-3 rounded-lg shadow hover:bg-purple-700 transition">
+                Nutrition – Alimentation équilibrée et durable
+            </button>
+            <div id="nutrition" class="hidden mt-4 bg-white p-5 rounded-lg shadow">
+                <h3 class="text-lg font-semibold mb-2">Les bases d’une alimentation équilibrée</h3>
+                <p class="mb-2">Manger varié, coloré, de saison et en quantité adaptée à ses besoins est le socle de la santé.</p>
+
+                <h4 class="font-semibold mt-4">Règle des 5 portions :</h4>
+                <ul class="list-disc ml-6 mb-4">
+                    <li>3 portions de fruits (1 portion = 1 pomme, 1 banane, 1 poignée de baies…)</li>
+                    <li>2 portions de légumes (1 portion = 1 bol de salade, 200 g de légumes cuits…)</li>
+                </ul>
+
+                <h4 class="font-semibold">Prioriser :</h4>
+                <ul class="list-disc ml-6 mb-4">
+                    <li>Céréales complètes (pain complet, riz complet, quinoa)</li>
+                    <li>Protéines végétales (lentilles, pois chiches, haricots, tofu)</li>
+                    <li>Huile d’olive ou de colza pour les assaisonnements</li>
+                    <li>Poissons gras 2x/semaine (saumon, sardines, maquereau)</li>
+                </ul>
+
+                <h4 class="font-semibold">À limiter :</h4>
+                <p>Sucres ajoutés, sodas, charcuterie, graisses animales, aliments ultra-transformés.</p>
+
+                <h4 class="font-semibold">Hydratation :</h4>
+                <p>1,5 L d’eau par jour minimum (plus si chaleur ou activité physique).</p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- SECTION INFOS -->
+    <section class="bg-cyan-600 text-white p-8 mt-6">
+        <h2 class="text-2xl font-bold mb-4">Clinique de Soins Infirmiers</h2>
+        <p class="mb-6">
+            Nous offrons des soins accessibles et de qualité, dans un environnement chaleureux qui rend
+            l'expérience positive et agréable.
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Soins infirmiers</h3>
+        <ul class="space-y-2 mb-6">
+            <li>Prélèvements</li>
+            <li>Santé des aînés</li>
+            <li>Santé de la femme</li>
+            <li>Monitorage cardiaque</li>
+            <li>Vaccination</li>
+            <li>Santé voyage</li>
+            <li>Blog</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold mb-3">Contact</h3>
+        <ul class="space-y-2">
+            <li>info@csilevis.com</li>
+            <li>418 903-7399</li>
+            <li>418 903-7449</li>
+        </ul>
+    </section>
+
+    <!-- MENU DÉROULANT À DROITE -->
+    <div id="sideMenu"
+         class="fixed top-0 right-0 h-full w-72 bg-cyan-600 text-white transform translate-x-full transition-transform duration-300 z-50 p-6 overflow-y-auto">
+
+        <!-- Bouton fermer -->
+        <button id="closeMenu" class="text-3xl font-bold mb-6">&times;</button>
+
+        <h2 class="text-lg font-semibold mb-4">SOINS INFIRMIERS</h2>
+
+        <ul class="space-y-3">
+           <li><a href="index.html" class="hover:text-cyan-700">Accueil</a></li>
+            <li><a href="fiche_santer.html" class="hover:text-cyan-700">Paludisme, Hygiène, Nutrition</a></li>
+            <li><a href="contact.html" class="hover:text-cyan-700">Contact</a></li>
+            <li><a href="apropos.html" class="hover:text-cyan-700">Apropos</a></li>
+            <li><a href="statistique.html" class="hover:text-cyan-700">Statistique</a></li>
+            <li><a href="cancers.html" class="hover:text-cyan-300 block">Cancer</a></li>
+             <li><a href="maladie.html" class="hover:text-cyan-300 block">Maladies</a></li></ul>
+    </div>
+
+    <!-- SCRIPT OUVERTURE / FERMETURE MENU -->
+    <script>
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+        const menu = document.getElementById('sideMenu');
+
+        openBtn.addEventListener('click', () => {
+            menu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.add('translate-x-full');
+        });
+    </script>
+
+
+
+</body>
+</html>

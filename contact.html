@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Mini-Site Info Santé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- HEADER -->
+<header style="background: rgba(8, 150, 185, 0.73);" 
+        class="text-white p-6 shadow-md flex items-center justify-between">
+
+    <!-- Titres -->
+    <div>
+        <h1 class="text-2xl font-bold">Info Santé CI</h1>
+        <p class="text-sm mt-1">Votre santé, notre priorité</p>
+        <h2 class="text-xl font-semibold mt-2">Nous contacter en cas de probleme </h2>
+        
+    </div>
+
+    <!-- Bouton Menu -->
+    <button id="openMenu" class="text-3xl font-bold">&#9776;</button>
+
+</header>
+
+<!-- SECTION PRINCIPALE -->
+<main class="max-w-3xl mx-auto p-6">
+
+    <h2 class="text-2xl font-bold text-cyan-600 mb-4">Contactez-nous</h2>
+    <p class="mb-6 text-gray-700">
+        Vous avez une question ou une suggestion ? Remplissez le formulaire ci-dessous et nous vous répondrons dès que possible.
+    </p>
+
+    <!-- FORMULAIRE DE CONTACT -->
+    <form action="contact.php" method="POST" class="bg-white p-6 rounded-xl shadow-md grid grid-cols-1 gap-4">
+
+        <label class="block">
+            <span class="text-gray-700 font-semibold">Nom</span>
+            <input type="text" name="nom" required
+                   class="mt-1 block w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none">
+        </label>
+
+        <label class="block">
+            <span class="text-gray-700 font-semibold">E-mail</span>
+            <input type="email" name="email" required
+                   class="mt-1 block w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none">
+        </label>
+
+        <label class="block">
+            <span class="text-gray-700 font-semibold">Message</span>
+            <textarea name="message" rows="5" required
+                      class="mt-1 block w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none"></textarea>
+        </label>
+
+        <button type="submit"
+                class="bg-cyan-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+            Envoyer
+        </button>
+
+    </form>
+
+</main>
+
+<!-- SECTION INFOS -->
+<section class="bg-cyan-600 text-white p-8 mt-6">
+    <h2 class="text-2xl font-bold mb-4">Clinique de Soins Infirmiers</h2>
+    <p class="mb-6">
+        Nous offrons des soins accessibles et de qualité, dans un environnement chaleureux qui rend
+        l'expérience positive et agréable.
+    </p>
+
+    <h3 class="text-xl font-semibold mb-3">Soins infirmiers</h3>
+    <ul class="space-y-2 mb-6">
+        <li>Prélèvements</li>
+        <li>Santé des aînés</li>
+        <li>Santé de la femme</li>
+        <li>Monitorage cardiaque</li>
+        <li>Vaccination</li>
+        <li>Santé voyage</li>
+        <li>Blog</li>
+    </ul>
+
+    <h3 class="text-xl font-semibold mb-3">Contact</h3>
+    <ul class="space-y-2">
+        <li>info@csilevis.com</li>
+        <li>418 903-7399</li>
+        <li>418 903-7449</li>
+    </ul>
+</section>
+
+<!-- MENU DÉROULANT À DROITE -->
+<div id="sideMenu"
+     class="fixed top-0 right-0 h-full w-72 bg-cyan-600 text-white transform translate-x-full transition-transform duration-300 z-50 p-6 overflow-y-auto">
+
+    <!-- Bouton fermer -->
+    <button id="closeMenu" class="text-3xl font-bold mb-6">&times;</button>
+
+    <h2 class="text-lg font-semibold mb-4">SOINS INFIRMIERS</h2>
+
+    <ul class="space-y-3">
+           <li><a href="index.html" class="hover:text-cyan-700">Accueil</a></li>
+            <li><a href="fiche_santer.html" class="hover:text-cyan-700">Paludisme, Hygiène, Nutrition</a></li>
+            <li><a href="contact.html" class="hover:text-cyan-700">Contact</a></li>
+            <li><a href="apropos.html" class="hover:text-cyan-700">Apropos</a></li>
+            <li><a href="statistique.html" class="hover:text-cyan-700">Statistique</a></li>
+            <li><a href="cancers.html" class="hover:text-cyan-300 block">Cancer</a></li>
+             <li><a href="maladie.html" class="hover:text-cyan-300 block">Maladies</a></li></ul>
+</div>
+
+<!-- SCRIPT OUVERTURE / FERMETURE MENU -->
+<script>
+    const openBtn = document.getElementById('openMenu');
+    const closeBtn = document.getElementById('closeMenu');
+    const menu = document.getElementById('sideMenu');
+
+    openBtn.addEventListener('click', () => {
+        menu.classList.remove('translate-x-full');
+    });
+
+    closeBtn.addEventListener('click', () => {
+        menu.classList.add('translate-x-full');
+    });
+</script>
+
+</body>
+</html>

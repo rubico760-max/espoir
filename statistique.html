@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques réelles - Mini-Site Info Santé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Petite extension pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Quelques couleurs « métier » */
+        .card-coeur      { background:linear-gradient(135deg,#fee2e2 0%,#fecaca 100%); border-left:6px solid #ef4444; }
+        .card-diabete    { background:linear-gradient(135deg,#ffedd5 0%,#fed7aa 100%); border-left:6px solid #f97316; }
+        .card-cancer     { background:linear-gradient(135deg,#f3e8ff 0%,#e9d5ff 100%); border-left:6px solid #9333ea; }
+        .card-psy        { background:linear-gradient(135deg,#e0e7ff 0%,#c7d2fe 100%); border-left:6px solid #6366f1; }
+        .card-tabac      { background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%); border-left:6px solid #22c55e; }
+        .card-alcool     { background:linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%); border-left:6px solid #ea580c; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+
+
+<!-- HEADER -->
+<header style="background: rgba(8, 150, 185, 0.73);" 
+        class="text-white p-6 shadow-md animate-fadeUp flex items-center justify-between">
+
+    <!-- Titre + Sous-titre -->
+    <div>
+        <h1 class="text-3xl font-bold">Info Santé CI</h1>
+        <p class="text-sm mt-1">Votre santé, notre priorité</p>
+    </div>
+
+    <!-- Bouton Menu -->
+    <button id="openMenu" class="text-3xl font-bold">&#9776;</button>
+
+</header>
+
+
+
+
+<!-- CONTENU -->
+<main class="max-w-5xl mx-auto p-6 grid gap-6 md:grid-cols-2">
+
+    <!-------------------------------------------------->
+    <!-- 1. MALADIES CARDIO-VASCULAIRES -->
+    <!-------------------------------------------------->
+    <section class="rounded-xl shadow p-5 card-coeur">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-heartbeat text-2xl text-red-600"></i>
+            <h2 class="text-xl font-bold text-gray-800">Maladies cardio-vasculaires</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-2">Source : WHO 2023, Santé publique France</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1">
+            <li><b>1er</b> tueur en France (≈ <b>140 000</b> décès/an)</li>
+            <li>1 Français sur <b>3</b> est hypertendu</li>
+            <li>Facteur n°1 : tabac (≈ 13 % des AVC)</li>
+        </ul>
+    </section>
+
+    <!-------------------------------------------------->
+    <!-- 2. DIABÈTE -->
+    <!-------------------------------------------------->
+    <section class="rounded-xl shadow p-5 card-diabete">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-mortar-pestle text-2xl text-orange-600"></i>
+            <h2 class="text-xl font-bold text-gray-800">Diabète</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-2">Source : Entred 2022, Fédération Française des Diabétiques</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1">
+            <li><b>3,5 millions</b> de diabétiques connus (+ 700 000 non diagnostiqués)</li>
+            <li>Coût annuel ≈ <b>10 Md€</b> (assurance maladie)</li>
+            <li>Type 2 : 92 % des cas (lié à l’obésité/sédentarité)</li>
+        </ul>
+    </section>
+
+    <!-------------------------------------------------->
+    <!-- 3. CANCERS -->
+    <!-------------------------------------------------->
+    <section class="rounded-xl shadow p-5 card-cancer">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-ribbon text-2xl text-purple-700"></i>
+            <h2 class="text-xl font-bold text-gray-800">Cancers</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-2">Source : INCa 2023, Globocan</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1">
+            <li><b>382 000</b> nouveaux cas/an (France métro)</li>
+            <li><b>1er</b> tueur chez la femme (<b>1er</b> chez l’homme devant le C-V)</li>
+            <li>Survie nette : <b>60 %</b> à 5 ans (prostate 93 %, poumon 17 %)</li>
+        </ul>
+    </section>
+
+    <!-------------------------------------------------->
+    <!-- 4. SANTÉ MENTALE -->
+    <!-------------------------------------------------->
+    <section class="rounded-xl shadow p-5 card-psy">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-brain text-2xl text-indigo-600"></i>
+            <h2 class="text-xl font-bold text-gray-800">Santé mentale / Dépression</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-2">Source : Baromètre santé publique France 2022</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1">
+            <li><b>1 français sur 5</b> a présenté un épisode dépressif</li>
+            <li><b>8 %</b> de la population majeure traitée aux antidépresseurs</li>
+            <li>1<sup>er</sup> motif d’arrêt de travail (≈ <b>16 M</b> jours/an)</li>
+        </ul>
+    </section>
+
+    <!-------------------------------------------------->
+    <!-- 5. TABAC -->
+    <!-------------------------------------------------->
+    <section class="rounded-xl shadow p-5 card-tabac">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-smoking-ban text-2xl text-green-600"></i>
+            <h2 class="text-xl font-bold text-gray-800">Tabac</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-2">Source : BEH, OFDT 2023</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1">
+            <li><b>75 000</b> décès évitables/an</li>
+            <li>Prévalence quotidienne : <b>24,3 %</b> (18-75 ans)</li>
+            <li>Sevré depuis 1 an : <b>47 %</b> des fumeurs déclarent avoir tenté</li>
+        </ul>
+    </section>
+
+    <!-------------------------------------------------->
+    <!-- 6. ALCOOL -->
+    <!-------------------------------------------------->
+    <section class="rounded-xl shadow p-5 card-alcool">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-wine-bottle text-2xl text-orange-700"></i>
+            <h2 class="text-xl font-bold text-gray-800">Alcool</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-2">Source : INPES, BEH 2022</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1">
+            <li><b>41 000</b> décès/an (7 % de la mortalité totale)</li>
+            <li>Consommation « à risque » : <b>10 %</b> des 18-75 ans</li>
+            <li>1<sup>er</sup> facteur d’hospitalisation en addictologie</li>
+        </ul>
+    </section>
+
+</main>
+
+
+
+
+    <!-- SECTION INFOS -->
+    <section class="bg-cyan-600 text-white p-8 mt-6">
+        <h2 class="text-2xl font-bold mb-4">Clinique de Soins Infirmiers</h2>
+        <p class="mb-6">
+            Nous offrons des soins accessibles et de qualité, dans un environnement chaleureux qui rend
+            l'expérience positive et agréable.
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Soins infirmiers</h3>
+        <ul class="space-y-2 mb-6">
+            <li>Prélèvements</li>
+            <li>Santé des aînés</li>
+            <li>Santé de la femme</li>
+            <li>Monitorage cardiaque</li>
+            <li>Vaccination</li>
+            <li>Santé voyage</li>
+            <li>Blog</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold mb-3">Contact</h3>
+        <ul class="space-y-2">
+            <li>info@csilevis.com</li>
+            <li>418 903-7399</li>
+            <li>418 903-7449</li>
+        </ul>
+    </section>
+
+    <!-- MENU DÉROULANT À DROITE -->
+    <div id="sideMenu"
+         class="fixed top-0 right-0 h-full w-72 bg-cyan-600 text-white transform translate-x-full transition-transform duration-300 z-50 p-6 overflow-y-auto">
+
+        <!-- Bouton fermer -->
+        <button id="closeMenu" class="text-3xl font-bold mb-6">&times;</button>
+
+        <h2 class="text-lg font-semibold mb-4">SOINS INFIRMIERS</h2>
+
+        <ul class="space-y-3">
+           <li><a href="index.html" class="hover:text-cyan-700">Accueil</a></li>
+            <li><a href="fiche_santer.html" class="hover:text-cyan-700">Paludisme, Hygiène, Nutrition</a></li>
+            <li><a href="contact.html" class="hover:text-cyan-700">Contact</a></li>
+            <li><a href="apropos.html" class="hover:text-cyan-700">Apropos</a></li>
+            <li><a href="statistique.html" class="hover:text-cyan-700">Statistique</a></li>
+            <li><a href="cancers.html" class="hover:text-cyan-300 block">Cancer</a></li>
+             <li><a href="maladie.html" class="hover:text-cyan-300 block">Maladies</a></li>
+        </ul>
+    </div>
+
+    <!-- SCRIPT OUVERTURE / FERMETURE MENU -->
+    <script>
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+        const menu = document.getElementById('sideMenu');
+
+        openBtn.addEventListener('click', () => {
+            menu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.add('translate-x-full');
+        });
+    </script>
+
+
+</body>
+</html>

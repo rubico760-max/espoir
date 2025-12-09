@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinique Santé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<!-- HEADER -->
+<header style="background: rgba(8, 150, 185, 0.73);" 
+        class="text-white p-6 shadow-md animate-fadeUp flex items-center justify-between">
+
+    <!-- Titre + Sous-titre -->
+    <div>
+        <h1 class="text-3xl font-bold">Info Santé CI</h1>
+        <p class="text-sm mt-1">Votre santé, notre priorité</p>
+    </div>
+
+    <!-- Bouton Menu -->
+    <button id="openMenu" class="text-3xl font-bold">&#9776;</button>
+
+</header>
+
+    <!-- ESPACE POUR COMPENSER LE HEADER FIXE -->
+    <div class="h-16"></div>
+
+
+
+
+
+
+
+
+
+    <!-- SECTION PRINCIPALE -->
+    <main class="max-w-4xl mx-auto p-6">
+        <h2 class="text-2xl font-bold text-blue-600 mb-4 animate-fadeUp delay-200">Bienvenue sur Info Santé</h2>
+        <p class="mb-6 animate-fadeUp delay-200">
+            Retrouvez ici des conseils simples, des informations fiables et des astuces
+            pour rester en bonne santé chaque jour.
+        </p>
+
+        <!-- CARTES D'INFO -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-xl shadow-md card3D animate-fadeUp delay-100">
+                <h3 class="text-xl font-bold mb-2 text-blue-600">Paludisme</h3>
+                <p class="text-sm mb-4">
+                    Le <strong>paludisme</strong> est une maladie transmise par le moustique
+                    <strong>Anopheles</strong>. Elle peut devenir grave sans traitement rapide.
+                </p>
+                <a href="maladie.html" class="text-blue-600 font-semibold hover:underline btnPulse">En savoir plus →</a>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md card3D animate-fadeUp delay-200">
+                <h3 class="text-xl font-bold mb-2 text-purple-600">Nutrition</h3>
+                <p class="text-sm mb-4">Mangez équilibré : fruits, légumes, eau, moins de sucre et de sel.</p>
+                <a href="maladie.html" class="text-purple-600 font-semibold hover:underline btnPulse">En savoir plus →</a>
+            </div>
+            <div class="bg-white p-4 rounded-xl shadow-md card3D animate-fadeUp delay-300">
+                <h3 class="text-xl font-bold mb-2 text-green-600">Hygiène</h3>
+                <p class="text-sm mb-4">Se laver régulièrement les mains réduit la propagation des microbes.</p>
+                <a href="maladie.html" class="text-green-600 font-semibold hover:underline btnPulse">En savoir plus →</a>
+            </div>
+        </div>
+    </main>
+
+
+
+
+
+
+
+
+
+
+    <!-- SECTION INFOS -->
+    <section class="bg-cyan-600 text-white p-8 mt-6">
+        <h2 class="text-2xl font-bold mb-4">Clinique de Soins Infirmiers</h2>
+        <p class="mb-6">
+            Nous offrons des soins accessibles et de qualité, dans un environnement chaleureux qui rend
+            l'expérience positive et agréable.
+        </p>
+
+        <h3 class="text-xl font-semibold mb-3">Soins infirmiers</h3>
+        <ul class="space-y-2 mb-6">
+            <li>Prélèvements</li>
+            <li>Santé des aînés</li>
+            <li>Santé de la femme</li>
+            <li>Monitorage cardiaque</li>
+            <li>Vaccination</li>
+            <li>Santé voyage</li>
+            <li>Blog</li>
+        </ul>
+
+        <h3 class="text-xl font-semibold mb-3">Contact</h3>
+        <ul class="space-y-2">
+            <li>info@csilevis.com</li>
+            <li>418 903-7399</li>
+            <li>418 903-7449</li>
+        </ul>
+    </section>
+
+    <!-- MENU DÉROULANT À DROITE -->
+    <div id="sideMenu"
+         class="fixed top-0 right-0 h-full w-72 bg-cyan-600 text-white transform translate-x-full transition-transform duration-300 z-50 p-6 overflow-y-auto">
+
+        <!-- Bouton fermer -->
+        <button id="closeMenu" class="text-3xl font-bold mb-6">&times;</button>
+
+        <h2 class="text-lg font-semibold mb-4">SOINS INFIRMIERS</h2>
+
+        <ul class="space-y-3">
+           <li><a href="index.html" class="hover:text-cyan-700">Accueil</a></li>
+            <li><a href="fiche_santer.html" class="hover:text-cyan-700">Paludisme, Hygiène, Nutrition</a></li>
+            <li><a href="contact.html" class="hover:text-cyan-700">Contact</a></li>
+            <li><a href="apropos.html" class="hover:text-cyan-700">Apropos</a></li>
+            <li><a href="statistique.html" class="hover:text-cyan-700">Statistique</a></li>
+            <li><a href="cancers.html" class="hover:text-cyan-300 block">Cancer</a></li>
+             <li><a href="maladie.html" class="hover:text-cyan-300 block">Maladies</a></li>
+        </ul>
+    </div>
+
+    <!-- SCRIPT OUVERTURE / FERMETURE MENU -->
+    <script>
+        const openBtn = document.getElementById('openMenu');
+        const closeBtn = document.getElementById('closeMenu');
+        const menu = document.getElementById('sideMenu');
+
+        openBtn.addEventListener('click', () => {
+            menu.classList.remove('translate-x-full');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.add('translate-x-full');
+        });
+    </script>
+
+</body>
+</html>
